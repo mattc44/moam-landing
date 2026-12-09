@@ -100,6 +100,9 @@ nav .btn{justify-self:end}
 .hero .bg{position:absolute;top:0;bottom:0;right:0;width:60%;z-index:0}
 .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .hero .bg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(14,14,14,.85) 14%,rgba(14,14,14,.35) 34%,rgba(14,14,14,0) 52%)}
+/* layered hero (Dec 9 2026): sky, mountains, snowfield+Matt stacked over the same photo, moved by the script at the end */
+.hero .bg{overflow:hidden}.hero .bg::before{z-index:2}
+.hero .bg img.lyr{position:absolute;inset:0;z-index:1;will-change:transform;transform-origin:50% 60%;transform:scale(1.12)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .bg{width:100%;height:420px;bottom:auto}.hero .bg::before{background:linear-gradient(180deg,rgba(14,14,14,0) 45%,var(--ink) 100%)}.hero .bg img{object-position:55% 25%}.hero .copy{padding-top:330px}}
 .hero .copy{padding:clamp(40px,5vw,72px) clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .hero h1{font-size:clamp(36px,4.4vw,62px);max-width:15ch}
@@ -806,7 +809,7 @@ fbq('track', 'PageView');
 </div></nav>
 
 <div class="heroWrap" id="top"><div class="hero">
-  <div class="bg"><img src="assets/v14/matt.jpg" alt="Matt Chenard in the Canadian Rockies"></div>
+  <div class="bg"><img src="assets/v14/matt.jpg" alt="Matt Chenard in the Canadian Rockies"><img class="lyr" data-y=".60" data-s=".02" data-m="6" data-i=".04" src="assets/v14/hero-layers/l1.webp" alt="" aria-hidden="true"><img class="lyr" data-y=".28" data-s=".08" data-m="16" data-i=".10" src="assets/v14/hero-layers/l2.webp" alt="" aria-hidden="true"><img class="lyr" data-y=".05" data-s=".22" data-m="34" data-i=".22" src="assets/v14/hero-layers/l3.webp" alt="" aria-hidden="true"></div>
   <div class="copy">
     <span class="heyebrow">Life and business coaching for Christian entrepreneurs</span>
     <h1>Succeed in business without sacrificing your <em>faith, family, or fitness.</em></h1>
@@ -1244,6 +1247,32 @@ fbq('track', 'PageView');
         setTimeout(function(){el.textContent=v.toLocaleString('en-US');},1600);});
     }).catch(function(){});
   }catch(e){}
+})();
+</script>
+<script>
+/* Layered hero (Dec 9 2026): push-in on load, layers move at different speeds on scroll and with the mouse. */
+(function(){
+  var hero=document.querySelector('.hero'); if(!hero) return;
+  var imgs=[].slice.call(hero.querySelectorAll('.bg img.lyr')); if(!imgs.length) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var L=imgs.map(function(el){return {el:el,y:+el.dataset.y,s:+el.dataset.s,m:+el.dataset.m,i0:+el.dataset.i};});
+  var start=performance.now(), intro=2600, mx=0, my=0, tx=0, ty=0;
+  hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;});
+  hero.addEventListener('pointerleave',function(){tx=0;ty=0;});
+  function frame(now){
+    var r=hero.getBoundingClientRect();
+    if(r.bottom>-200){
+      var p=Math.min(Math.max(-r.top/Math.max(r.height*.8,1),0),1);
+      var t=Math.min((now-start)/intro,1), k=Math.pow(1-t,4);
+      mx+=(tx-mx)*.06; my+=(ty-my)*.06;
+      L.forEach(function(l){
+        var sc=1.12+l.s*p+k*l.i0, yy=p*l.y*r.height-my*l.m*.5, xx=-mx*l.m;
+        l.el.style.transform='translate3d('+xx.toFixed(1)+'px,'+yy.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
