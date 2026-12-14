@@ -250,6 +250,7 @@ select{font:600 15px Manrope;color:var(--bone);background:#0E100E;border:1px sol
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);z-index:100;background:var(--green);color:var(--ink);font:700 15px Oswald;letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;border-radius:6px;box-shadow:0 20px 50px -14px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .toast.on{transform:translate(-50%,0)}
 .nextbar{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.rp{margin:0 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.rp h3{margin:6px 0 4px;font:400 22px/1.2 'Alfa Slab One'}.rp p{margin:0;color:var(--muted);font-size:15px}.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cta{margin-top:28px;border:1.5px dashed rgba(236,233,222,.3);border-radius:10px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .cta h3{font-size:26px}.cta p{margin:8px 0 0;color:var(--muted);max-width:34em}
 .verse{margin-top:22px;color:#d3d6cb;font:400 18px/1.4 'Alfa Slab One'}
@@ -424,7 +425,7 @@ function cleared(){return LEVELS.filter(function(l){return done[l.id]()}).length
 var toastT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2600)}
 function checkClear(){LEVELS.forEach(function(l,i){var d=done[l.id]();if(d&&!S.cleared[l.id]){S.cleared[l.id]=1;toast("Level "+(i+1)+" cleared · "+l.name)}else if(!d&&S.cleared[l.id]){delete S.cleared[l.id]}});meter();drawRail();save()}
 function meter(){var c=cleared();document.getElementById("mbar").style.transform="scaleX("+(c/5)+")";document.getElementById("mlv").textContent=c}
-function drawRail(){var h='<button class="tab'+(S.screen==="start"?" on":"")+'" data-go="start"><span class="dot">⌂</span>Base camp</button>';
+function drawRail(){var h='<button class="tab'+(S.screen==="start"?" on":"")+'" data-go="start"><span class="dot">⌂</span>Base camp</button>';h+='<button class="tab'+(S.screen==="replay"?" on":"")+'" data-go="replay"><span class="dot">▶</span>Workshop replay</button>';
  LEVELS.forEach(function(l,i){h+='<button class="tab'+(S.screen===l.id?" on":"")+(done[l.id]()?" done":"")+'" data-go="'+l.id+'"><span class="dot">'+(done[l.id]()?"✓":(i+1))+'</span>'+l.name+'</button>'});
  h+='<button class="tab'+(S.screen==="card"?" on":"")+(cleared()===5?" done":"")+'" data-go="card"><span class="dot">⚑</span>Your 2027 card</button>';h+='<button class="tab'+(S.screen==="climb"?" on":"")+'" data-go="climb"><span class="dot">▲</span>The climb</button>';rail.innerHTML=h}
 rail.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
@@ -499,10 +500,15 @@ function vClimb(){var m=altCalc(),c=campAt(m),nx=nextCamp(m),td=today();if(!S.cd
 function lh(i,title,sub){return '<div class="lh"><div><div class="eb">Level '+(i+1)+' of 5</div><h2>'+title+'</h2><p>'+sub+'</p></div><div class="tm">'+LEVELS[i].tm+'</div></div>'}
 function nextbar(i){var prev=i===0?"start":LEVELS[i-1].id,next=i===4?"card":LEVELS[i+1].id;return '<div class="nextbar"><button class="btn ghost sm" data-go="'+prev+'">← Back</button><button class="btn" data-go="'+next+'">'+(i===4?"See my 2027 card":"Next: "+LEVELS[i+1].name)+' →</button></div>'}
 
+var LOOM="8e7316776d6949848bdc6369d5a80806";
+function vReplay(){return '<section class="hero"><div class="eb">Workshop replay · Monday, December 14, 2026</div><h1>Plan Your Year 2027. <em>The full workshop.</em></h1><p>The full workshop, start to finish. Pause it at each level, build that part of your plan here in the app, then press play again. You have lifetime access, so come back to it any time you reset your plan.</p></section>'+
+ '<div class="vid" style="margin-top:22px"><iframe src="https://www.loom.com/embed/'+LOOM+'?hide_owner=true&hide_share=true&hide_title=true" title="Plan Your Year 2027 workshop replay" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'+
+ '<p class="note">Video not loading? <a href="https://www.loom.com/share/'+LOOM+'" target="_blank" rel="noopener" style="color:var(--green)">Open it on Loom</a>.</p>'+
+ '<div class="cta"><div><h3>Build it as you watch.</h3><p>Five levels, in the same order as the video. The workbook has the same pages if you\'d rather write it out.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="button" data-go="'+(LEVELS.find(function(l){return !done[l.id]()})||{id:"card"}).id+'">'+(cleared()?"Keep climbing":"Start level 1")+' →</button><a class="btn ghost" href="/planyouryear/plan-your-year-2027-workbook.pdf" target="_blank" rel="noopener">Workbook (PDF)</a></div></div>'}
 function vStart(){var c=cleared(),pts=[[60,200],[230,150],[400,160],[560,95],[720,70]],lab=["FIT5","AIRPLANE","PERFECT YEAR","GOALS","COMMIT"];
  var wp=pts.map(function(p,i){var ok=done[LEVELS[i].id]();return '<g class="wp'+(ok?" ok":"")+'" data-go="'+LEVELS[i].id+'" role="button" tabindex="0" aria-label="Level '+(i+1)+' '+LEVELS[i].name+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="17"/><text class="n" x="'+p[0]+'" y="'+(p[1]+5)+'">'+(ok?"✓":i+1)+'</text><text class="lab" x="'+p[0]+'" y="'+(p[1]+36)+'">'+lab[i]+'</text></g>'}).join("");
  var d="M60,200 C140,195 160,150 230,150 S340,170 400,160 S500,100 560,95 S680,75 720,70 S820,40 870,30";
- return '<section class="hero"><div class="eb">Welcome to your 2027 expedition</div><h1>Plan your year. <em>Make it a game you can win.</em></h1><p>Your 2027 dashboard. Five levels, in the same order we work them on the call. Score where you are, find what to fix first in the business, block your Perfect Week, write your missions, and commit. Everything you type here is saved as you go.</p>'+
+ return '<div class="rp"><div><div class="eb">Missed part of the call?</div><h3>The workshop replay is here.</h3><p>The full workshop, yours for life. Watch it and build your plan alongside it.</p></div><button class="btn sm" type="button" data-go="replay">▶ Watch the replay</button></div>'+'<section class="hero"><div class="eb">Welcome to your 2027 expedition</div><h1>Plan your year. <em>Make it a game you can win.</em></h1><p>Your 2027 dashboard. Five levels, in the same order we work them on the call. Score where you are, find what to fix first in the business, block your Perfect Week, write your missions, and commit. Everything you type here is saved as you go.</p>'+
  '<div class="row"><div class="nm"><label class="f" for="nm">Your first name</label><input id="nm" data-k="name" value="'+esc(S.name)+'" placeholder="So your card has your name on it" autocomplete="given-name"></div><button class="btn" data-go="'+(LEVELS.find(function(l){return !done[l.id]()})||{id:"card"}).id+'">'+(c?"Keep climbing":"Start level 1")+' →</button></div>'+
  '<svg class="mtn" viewBox="0 0 900 250" role="img" aria-label="Trail map of your five levels, '+c+' cleared"><path class="trail" d="'+d+'"/><path class="done" id="dpath" d="'+d+'"/>'+wp+'<line x1="870" y1="30" x2="870" y2="-6" stroke="#ECE9DE" stroke-width="3"/><path class="flag'+(c===5?" on":"")+'" d="M870,-6 L902,4 L870,14 Z"/><text class="lab" x="870" y="56" text-anchor="middle">2027</text></svg></section>'+
  dash()+'<div class="howto"><div><b>Work it live</b><p>We clear each level together on the call. Type as we go.</p></div><div><b>Watch it fill</b><p>Your scores draw the chart, colour the plane and fill your climb meter.</p></div><div><b>Leave with your card</b><p>At the summit you get your 2027 card to keep, copy and share.</p></div></div>'+
@@ -656,7 +662,7 @@ function planText(){var avg=fit5Avg(),ff=fixFirst(),L=[];L.push("MY 2027 PLAN"+(
  if(S.deposit)L.push("First deposit this week: "+S.deposit);if(S.no)L.push("Saying no to: "+S.no);if(S.holder)L.push("Who holds me to it: "+S.holder);
  if(S.wk.ev.length){L.push("");L.push(weekText())}return L.join("\n")}
 
-function render(){var v={start:vStart,fit5:vFit5,plane:vPlane,year:vYear,goals:vGoals,commit:vCommit,card:vCard,climb:vClimb}[S.screen]||vStart;app.innerHTML='<div class="screen">'+v()+'</div>';drawRail();meter();
+function render(){var v={start:vStart,fit5:vFit5,plane:vPlane,year:vYear,goals:vGoals,commit:vCommit,card:vCard,climb:vClimb,replay:vReplay}[S.screen]||vStart;app.innerHTML='<div class="screen">'+v()+'</div>';drawRail();meter();
  if(S.screen==="start"){var dp=document.getElementById("dpath");if(dp){var L=dp.getTotalLength(),f=[0,.17,.37,.55,.75,1][cleared()];dp.style.strokeDasharray=L;dp.style.strokeDashoffset=L;requestAnimationFrame(function(){requestAnimationFrame(function(){dp.style.strokeDashoffset=L*(1-f)})})}}
  if(S.screen==="card"){wireCard()}
  if(S.screen==="climb"){placeMe(altCalc())}}
@@ -792,6 +798,7 @@ app.addEventListener("click",function(e){if(noClick){e.stopPropagation();e.preve
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&S.wexp){S.wexp=false;save();render()}});
 
 
+if(location.hash==="#replay")S.screen="replay";
 render();
 })();
 </script>
