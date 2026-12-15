@@ -1,0 +1,357 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>The Tomorrow Start Card</title>
+<meta name="description" content="Close work tonight. A free two-minute card from Man on a Mission: see how many evenings work took back, then give tomorrow one first move and a start time.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14211C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tomorrow Card">
+<link rel="canonical" href="https://www.manonmission.ca/tomorrowcard/app/">
+<link rel="icon" type="image/png" sizes="32x32" href="/tomorrowcard/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/tomorrowcard/assets/apple-touch-icon.png">
+<link rel="manifest" href="/tomorrowcard/manifest.json">
+<meta property="og:title" content="The Tomorrow Start Card">
+<meta property="og:description" content="See how many evenings work took back this week. Then close work tonight.">
+<meta property="og:url" content="https://www.manonmission.ca/tomorrowcard/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Man on a Mission">
+<meta property="og:image" content="https://www.manonmission.ca/tomorrowcard/assets/og-tomorrowcard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.manonmission.ca/tomorrowcard/assets/og-tomorrowcard.jpg">
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1692779035222395');
+fbq('track', 'PageView');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#FFFFFF;--bg2:#F7F4EE;--bg3:#EFE9E3;--line:#E6E0D6;--line2:#D3CCC0;
+ --ink:#141412;--ink2:#4A4A45;--ink3:#82807A;
+ --pine:#5E806F;--pineD:#4E6E5F;--pineW:#E8F0EC;--sage2:#8FB3A1;--deep:#14211C;--deep2:#1B2A24;--mist:#B9CBC2;
+ --gold:#C9AA71;--goldD:#A8874A;--goldW:#F5EEDF;
+ --shadow:0 1px 2px rgba(20,20,18,.05),0 8px 24px rgba(20,20,18,.06);
+ --df:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;--bf:'Manrope',system-ui,-apple-system,sans-serif;--ac:'Instrument Serif',Georgia,serif;
+ color-scheme:light;
+}
+:root[data-theme="dark"]{--bg:#FFFFFF;--ink:#141412}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{max-width:100%;overflow-x:hidden;background:var(--bg)}
+body{font-family:var(--bf);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 40px}
+.mast{display:flex;align-items:center;gap:10px;padding:16px 0 10px}
+.mast img{width:38px;height:38px;flex:0 0 auto}
+.mast .t{font-family:var(--df);font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.1}
+.mast .t small{display:block;font-family:var(--bf);font-weight:600;font-size:12px;color:var(--ink3);letter-spacing:.01em;margin-top:2px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin:0 -16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.steps{display:flex;gap:4px}
+.steps button{flex:1;min-width:0;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;color:var(--ink3);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+.steps button i{display:block;height:6px;border-radius:999px;background:var(--bg3)}
+.steps button.done i{background:var(--sage2)}
+.steps button.on i{background:var(--pine)}
+.steps button.on{color:var(--pine)}
+.steps button:disabled{cursor:default}
+.view{display:none;padding-top:8px}.view.on{display:block;animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+.eyebrow{display:block;font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pine);margin:18px 0 8px}
+h1{font-family:var(--df);font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+h1 em{font-family:var(--ac);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--pine)}
+.sub{color:var(--ink2);font-size:16.5px;line-height:1.55;margin-bottom:18px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 4px}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 11px;border:1.5px solid var(--line2);border-radius:14px;background:var(--bg);transition:background .15s,border-color .15s,color .15s}
+.day b{font-family:var(--df);font-weight:800;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
+.day span{font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.day small{font-size:10px;font-weight:700;color:var(--ink3)}
+.day.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.day.on span,.day.on small{color:var(--gold)}
+.hint{font-size:13px;color:var(--ink3);font-weight:600;margin-top:8px}
+.tally{margin:18px 0 4px;border-radius:22px;padding:20px 20px 18px;background:radial-gradient(120% 90% at 90% 0%,#25392F 0%,var(--deep) 65%);color:var(--mist);box-shadow:0 18px 40px -22px rgba(20,33,28,.8)}
+.tally .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tally .n{font-family:var(--df);font-weight:800;font-size:54px;line-height:.95;letter-spacing:-.045em;color:#fff;font-variant-numeric:tabular-nums}
+.tally .n small{font-family:var(--bf);font-size:15px;font-weight:600;color:var(--mist);letter-spacing:0;margin-left:6px}
+.tally .yr{text-align:right;font-size:13.5px;line-height:1.35}
+.tally .yr b{display:block;font-family:var(--df);font-weight:800;font-size:24px;color:var(--gold);letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 22px;border-radius:999px;font-weight:800;font-size:15.5px;text-decoration:none;transition:transform .12s,background .15s;letter-spacing:-.005em}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--pine);color:#fff;box-shadow:0 8px 22px -8px rgba(94,128,111,.9)}.btn.p:hover{background:var(--pineD)}
+.btn.g{border:1.5px solid var(--line2);color:var(--ink);background:var(--bg)}.btn.g:hover{background:var(--bg2)}
+.btn.gold{background:var(--gold);color:var(--deep)}.btn.gold:hover{background:#D6BA86}
+.btn.w{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.pager{display:flex;gap:10px;margin-top:22px}
+.pager .btn.p{flex:1}
+.res{border-radius:24px;padding:24px 22px;background:radial-gradient(120% 90% at 90% 0%,#25392F 0%,var(--deep) 65%);color:var(--mist);box-shadow:0 18px 40px -22px rgba(20,33,28,.8)}
+.res .lead{font-size:16px;color:var(--mist)}
+.res .lead b{color:#fff}
+.res .big{font-family:var(--df);font-weight:800;font-size:76px;line-height:.92;letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums;margin:16px 0 4px}
+.res .big small{display:block;font-family:var(--bf);font-size:16px;font-weight:700;color:var(--gold);letter-spacing:0;margin-top:8px}
+.res p{font-size:15.5px;line-height:1.55;margin-top:12px}
+.res p b{color:#fff}
+.his{margin:18px 0 0;padding:16px 18px;border-left:3px solid var(--gold);background:var(--bg2);border-radius:0 14px 14px 0}
+.his q{display:block;font-family:var(--ac);font-style:italic;font-size:22px;line-height:1.3;color:var(--ink);quotes:"\201C" "\201D"}
+.his cite{display:block;font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:8px}
+.field{margin-bottom:18px}
+.lbl{display:block;font-family:var(--df);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.01em;margin-bottom:4px}
+.help{font-size:14px;color:var(--ink2);margin-bottom:10px}
+.in{width:100%;padding:14px 14px;border:1.5px solid var(--line2);border-radius:14px;background:var(--bg);font-size:16.5px;line-height:1.4;color:var(--ink)}
+textarea.in{resize:vertical;min-height:92px}
+.in::placeholder{color:var(--ink3)}
+.in:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 3px var(--pineW)}
+.in[type=time]{font-family:var(--df);font-weight:700;font-size:22px;max-width:220px;min-height:56px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:9px 13px;border:1.5px solid var(--line2);border-radius:999px;font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--bg)}
+.chip:hover{border-color:var(--pine);color:var(--pine)}
+.timechips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* the card */
+.tcard{position:relative;background:#FBF8F2;border:1px solid #E2D9C8;border-radius:20px;padding:22px 20px 20px;box-shadow:0 1px 0 #fff inset,0 24px 50px -26px rgba(20,33,28,.45);overflow:hidden}
+.tcard::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--deep)}
+.tcard .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px}
+.tcard .hd b{font-family:var(--df);font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.tcard .hd img{width:28px;height:28px}
+.tcard .date{font-family:var(--ac);font-style:italic;font-size:24px;line-height:1.1;color:var(--pineD);margin-bottom:14px}
+.tcard dl{display:grid;gap:12px}
+.tcard dt{font-weight:800;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldD);margin-bottom:2px}
+.tcard dd{font-size:16px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.tcard dd b{font-weight:800}
+.tcard .close{margin-top:16px;padding-top:14px;border-top:1.5px dashed #D8CDB8}
+.tcard .close dt{color:var(--deep)}
+.tcard .close dd{font-family:var(--df);font-weight:800;font-size:24px;letter-spacing:-.02em}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.place{margin-top:16px;font-weight:700;font-size:16px;color:var(--ink);text-align:center}
+.quotes{display:grid;gap:10px;margin-top:18px}
+.pp{margin-top:28px;border-radius:24px;padding:26px 22px 24px;background:radial-gradient(120% 80% at 90% 0%,#25392F 0%,var(--deep) 60%);color:var(--mist)}
+.pp .eyebrow{color:var(--gold);margin-top:0}
+.pp h2{font-family:var(--df);font-weight:800;font-size:25px;line-height:1.12;letter-spacing:-.02em;color:#fff;margin-bottom:10px}
+.pp p{font-size:15.5px;line-height:1.55}
+.pp figure{margin:16px 0 0;padding:14px 16px;border:1px solid rgba(201,170,113,.35);border-radius:16px;background:rgba(255,255,255,.04)}
+.pp blockquote{font-family:var(--ac);font-style:italic;font-size:20px;line-height:1.3;color:#fff}
+.pp figcaption{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+.pp .ask{font-family:var(--df);font-weight:800;font-size:21px;color:#fff;margin:20px 0 12px}
+.pp .yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pp .btn.g{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.pp .later{margin-top:12px;font-size:15px;color:#fff}
+.again{display:block;margin:20px auto 0;color:var(--pine);font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 0 6px;color:var(--ink3);text-align:center}
+.foot img{width:40px;height:40px;opacity:.9}
+.foot b{font-family:var(--df);font-weight:800;font-size:14px;color:var(--ink)}
+.foot .local{max-width:42ch;font-size:12.5px;color:var(--ink2);background:var(--bg2);border-radius:12px;padding:9px 12px}
+.foot button{font-size:12px;font-weight:700;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+@media(min-width:560px){h1{font-size:36px}.res .big{font-size:92px}}
+@media print{
+ body *{visibility:hidden}
+ #cardEl,#cardEl *{visibility:visible}
+ #cardEl{position:absolute;left:0;top:0;width:100%;box-shadow:none}
+ .nav{display:none}
+}
+</style>
+</head><body>
+<div class="wrap">
+ <header class="mast"><img src="/tomorrowcard/assets/mark-ink.png" alt="Man on a Mission"><div class="t">The Tomorrow Start Card<small>Close work tonight. Know where tomorrow starts.</small></div></header>
+
+ <nav class="nav" aria-label="Steps"><div class="steps" id="steps"></div></nav>
+
+ <!-- 1 EVENINGS -->
+ <section class="view" id="v-1">
+  <span class="eyebrow">Your last 7 evenings</span>
+  <h1>How many evenings did work <em>take back</em> after 6?</h1>
+  <p class="sub">Tap every evening you worked past 6 or reopened the laptop after supper.</p>
+  <div class="days" id="days"></div>
+  <div class="tally" aria-live="polite"><div class="row"><div class="n" id="tallyN">0<small>of 7</small></div><div class="yr" id="tallyY"></div></div></div>
+  <div class="pager"><button class="btn p w" onclick="go(2)">Show me the cost</button></div>
+ </section>
+
+ <!-- 2 RESULT -->
+ <section class="view" id="v-2">
+  <span class="eyebrow">What it costs</span>
+  <div class="res" id="resBody"></div>
+  <div class="his"><q>You're home at 6, but your head is still at work.</q><cite>Matt Chenard</cite></div>
+  <div class="pager"><button class="btn g" onclick="go(1)">Back</button><button class="btn p" onclick="go(3)">Close work tonight</button></div>
+ </section>
+
+ <!-- 3 ISSUE -->
+ <section class="view" id="v-3">
+  <span class="eyebrow">Name what is following you home</span>
+  <h1>What unfinished issue is most likely to <em>reopen the laptop</em> tonight?</h1>
+  <p class="sub">Choose one. The rest can wait for another card.</p>
+  <div class="field">
+   <label class="lbl" for="issue" style="font-size:15px">The issue</label>
+   <textarea class="in" id="issue" maxlength="160" placeholder="The proposal, a cash flow decision, a client issue or a team conversation still sitting in my head" oninput="setF('issue',this.value)"></textarea>
+   <div class="chips" id="issueChips"></div>
+  </div>
+  <div class="pager"><button class="btn g" onclick="go(2)">Back</button><button class="btn p" id="n3" onclick="go(4)">Give it a place tomorrow</button></div>
+ </section>
+
+ <!-- 4 TOMORROW -->
+ <section class="view" id="v-4">
+  <span class="eyebrow">Decide where tomorrow begins</span>
+  <h1>Where does <em>tomorrow</em> start?</h1>
+  <p class="sub" id="issueEcho"></p>
+  <div class="field">
+   <label class="lbl" for="move">What is tomorrow's first physical move on this issue?</label>
+   <div class="help">Name one action you can begin without making the decision again.</div>
+   <textarea class="in" id="move" maxlength="140" placeholder="Open the proposal notes and write the final scope change" oninput="setF('move',this.value)"></textarea>
+  </div>
+  <div class="field">
+   <label class="lbl" for="time">What time does work start again tomorrow?</label>
+   <div class="help">The actual time you will come back to it.</div>
+   <input class="in" id="time" type="time" value="08:00" oninput="setF('time',this.value)">
+   <div class="timechips" id="timeChips"></div>
+  </div>
+  <div class="pager"><button class="btn g" onclick="go(3)">Back</button><button class="btn p" id="n4" onclick="build()">Build my card</button></div>
+ </section>
+
+ <!-- 5 CARD -->
+ <section class="view" id="v-5">
+  <span class="eyebrow">Your card</span>
+  <div class="tcard" id="cardEl"></div>
+  <div class="acts"><button class="btn p" onclick="saveImage()">Save as image</button><button class="btn g" onclick="window.print()">Print card</button></div>
+  <p class="place">Put it beside the closed laptop before you leave work.</p>
+  <div class="quotes">
+   <div class="his"><q>Ask yourself where you're working from, because the answer to that will help you be more present with your family today.</q><cite>Matt Chenard</cite></div>
+   <div class="his"><q>Shut the phone off, close the laptop. Go spend time with those that you love, because tomorrow isn't promised.</q><cite>Matt Chenard</cite></div>
+  </div>
+
+  <div class="pp" id="pp">
+   <span class="eyebrow">When one card is not enough</span>
+   <h2>Profitable &amp; Present</h2>
+   <p>Profitable &amp; Present is 90 days to build a profitable business you can leave at five, with time with God, your family and your fitness in the calendar before any work does. Group trainings start Tuesday, January 19, 2027.</p>
+   <figure><blockquote>My wife has come up to me and told me it's so nice to have you present.</blockquote><figcaption>Nick · Business owner</figcaption></figure>
+   <div class="ask">Would you like help with that?</div>
+   <div class="yn"><a class="btn gold" id="yesBtn" href="https://www.manonmission.ca/profitable-present?utm_source=tomorrowcard&amp;utm_medium=app&amp;utm_campaign=tomorrowcard" target="_blank" rel="noopener" onclick="mark('yes')">Yes</a><button class="btn g" onclick="notToday()">Not today</button></div>
+   <p class="later" id="later" hidden>All good. Use the card again before you leave work tomorrow.</p>
+  </div>
+  <button class="again" onclick="newCard()">Make a new card</button>
+ </section>
+
+ <footer class="foot"><img src="/tomorrowcard/assets/mark-ink.png" alt=""><b>Man on a Mission</b><span class="local">Your card is saved on this device only. It doesn't carry over to your other phone or computer.</span><button onclick="resetAll()">Start over on this device</button></footer>
+</div>
+
+<script>
+const KEY='moam_tomorrowcard_v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const LABELS=['Evenings','Cost','Issue','Start','Card'];
+let S={step:1,max:1,ev:[],issue:'',move:'',time:'08:00',card:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function lastSeven(){const out=[];const t=new Date();t.setHours(12,0,0,0);for(let i=7;i>=1;i--){const d=new Date(t);d.setDate(t.getDate()-i);out.push(d)}return out}
+function count(){const keys=lastSeven().map(iso);S.ev=S.ev.filter(k=>keys.includes(k));return S.ev.length}
+const perYear=x=>x*52;
+function fmtTime(v){if(!v)return'';const[h,m]=v.split(':').map(Number);const ap=h<12?'a.m.':'p.m.';const hh=((h+11)%12)+1;return hh+':'+String(m).padStart(2,'0')+' '+ap}
+function lowerFirst(s){s=s.trim().replace(/[.\s]+$/,'');if(!s)return s;if(s.length>1&&s[1]===s[1].toUpperCase()&&/[A-Z]/.test(s[1]))return s;if(/^I\b/.test(s))return s;return s[0].toLowerCase()+s.slice(1)}
+
+function renderSteps(){
+ $('steps').innerHTML=LABELS.map((l,i)=>{const n=i+1;const cls=n===S.step?'on':(n<=S.max?'done':'');return `<button class="${cls}" ${n>S.max?'disabled':''} onclick="go(${n})" aria-label="Step ${n}: ${l}"><i></i>${l}</button>`}).join('');
+}
+function renderDays(){
+ const c=count();
+ $('days').innerHTML=lastSeven().map(d=>{const k=iso(d);const on=S.ev.includes(k);return `<button class="day ${on?'on':''}" aria-pressed="${on}" onclick="tog('${k}')"><span>${DOW[d.getDay()]}</span><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`}).join('');
+ $('tallyN').innerHTML=c+'<small>of 7 evenings</small>';
+ $('tallyY').innerHTML=c?`<b>about ${perYear(c)}</b>evenings a year`:'Tap the evenings above';
+}
+function tog(k){const i=S.ev.indexOf(k);if(i>=0)S.ev.splice(i,1);else S.ev.push(k);save();renderDays()}
+function renderResult(){
+ const x=count(),y=perYear(x);
+ if(!x){$('resBody').innerHTML=`<p class="lead"><b>Work took back none of your last 7 evenings.</b></p><div class="big">0<small>evenings lost this week</small></div><p>Protect tonight before the next unfinished issue follows you home.</p>`;return}
+ $('resBody').innerHTML=`<p class="lead"><b>Work took back ${x} of your last 7 evenings after 6.</b></p>
+ <div class="big">${y}<small>evenings a year</small></div>
+ <p>At that pace, work takes about <b>${y} evenings a year</b> from home.</p>
+ <p>That is ${x===1?'one evening':x+' evenings'} this week when your family had you in the room while your head went back to work.</p>`;
+}
+const ISSUE_CHIPS=['The proposal','A cash flow decision','A client issue','A team conversation','A hire','My inbox'];
+const TIME_CHIPS=['07:00','07:30','08:00','08:30','09:00'];
+function renderFields(){
+ $('issue').value=S.issue;$('move').value=S.move;$('time').value=S.time||'08:00';
+ $('issueChips').innerHTML=ISSUE_CHIPS.map(c=>`<button class="chip" onclick="pick('${c}')">${c}</button>`).join('');
+ $('timeChips').innerHTML=TIME_CHIPS.map(t=>`<button class="chip" onclick="setTime('${t}')">${fmtTime(t)}</button>`).join('');
+ $('issueEcho').innerHTML=S.issue.trim()?`The issue: <b>${esc(S.issue.trim())}</b>`:'';
+ gate();
+}
+function pick(c){S.issue=c;$('issue').value=c;save();gate();$('issue').focus()}
+function setTime(t){S.time=t;$('time').value=t;save();gate()}
+function setF(k,v){S[k]=v;save();gate()}
+function gate(){$('n3').disabled=!S.issue.trim();$('n4').disabled=!(S.move.trim()&&S.time)}
+function tomorrow(){const d=new Date();d.setDate(d.getDate()+1);return d}
+function build(){
+ if(!(S.issue.trim()&&S.move.trim()&&S.time))return;
+ const x=count(),t=tomorrow();
+ S.card={made:iso(new Date()),day:DOWL[t.getDay()]+', '+MONL[t.getMonth()]+' '+t.getDate(),x,y:perYear(x),issue:S.issue.trim(),move:S.move.trim(),time:S.time};
+ save();mark('card');go(5);
+}
+function renderCard(){
+ const c=S.card;if(!c){$('cardEl').innerHTML='';return}
+ $('cardEl').innerHTML=`<div class="hd"><b>The Tomorrow Start Card</b><img src="/tomorrowcard/assets/mark-ink.png" alt=""></div>
+ <div class="date">${esc(c.day)}</div>
+ <dl>
+  <div><dt>Evening loss</dt><dd>Work took back <b>${c.x} of my last 7 evenings</b> after 6.</dd></div>
+  ${c.x?`<div><dt>Yearly pace</dt><dd>At that pace, work takes about <b>${c.y} evenings a year</b> from home.</dd></div>`:''}
+  <div><dt>The issue I am leaving at work</dt><dd>${esc(c.issue)}</dd></div>
+  <div><dt>Tomorrow's first move</dt><dd>At <b>${fmtTime(c.time)}</b>, I will ${esc(lowerFirst(c.move))}.</dd></div>
+ </dl>
+ <dl class="close"><div><dt>Until then</dt><dd>Work is closed.</dd></div></dl>`;
+}
+function go(n){
+ if(n>S.max+1)return;
+ if(n===3&&S.step<3)count();
+ if(n===4&&!S.issue.trim())n=3;
+ if(n===5&&!S.card)n=S.max>=4?4:S.max;
+ S.step=n;S.max=Math.max(S.max,n);save();
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('v-'+n).classList.add('on');
+ if(n===1)renderDays();if(n===2)renderResult();if(n===3||n===4)renderFields();if(n===5)renderCard();
+ renderSteps();window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+function notToday(){$('later').hidden=false;mark('notyet')}
+function newCard(){S.issue='';S.move='';S.card=null;S.step=1;S.max=1;save();go(1)}
+function resetAll(){if(!confirm('Clear your card from this device and start over?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+function mark(what){try{if(window.fbq)fbq('trackCustom','TomorrowCard_'+what)}catch(e){}}
+
+// ---- save as image (drawn on a canvas, no outside library) ----
+function wrapLines(ctx,text,maxW){const words=String(text).split(/\s+/);const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+async function saveImage(){
+ const c=S.card;if(!c)return;
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,P=90,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle='#FBF8F2';x.fillRect(0,0,W,H);x.fillStyle='#14211C';x.fillRect(0,0,W,22);
+ const mk=new Image();mk.src='/tomorrowcard/assets/mark-ink.png';await new Promise(r=>{mk.onload=r;mk.onerror=r});
+ x.fillStyle='#141412';x.font='800 34px "Bricolage Grotesque", Arial';x.fillText('THE TOMORROW START CARD',P,P+40);
+ try{x.drawImage(mk,W-P-70,P-2,70,70)}catch(e){}
+ x.fillStyle='#4E6E5F';x.font='italic 64px "Instrument Serif", Georgia';x.fillText(c.day,P,P+150);
+ let y=P+250;
+ const rows=[['EVENING LOSS',`Work took back ${c.x} of my last 7 evenings after 6.`]];
+ if(c.x)rows.push(['YEARLY PACE',`At that pace, work takes about ${c.y} evenings a year from home.`]);
+ rows.push(['THE ISSUE I AM LEAVING AT WORK',c.issue]);
+ rows.push(["TOMORROW'S FIRST MOVE",`At ${fmtTime(c.time)}, I will ${lowerFirst(c.move)}.`]);
+ for(const [k,v] of rows){x.fillStyle='#A8874A';x.font='800 26px Manrope, Arial';x.fillText(k,P,y);y+=50;x.fillStyle='#141412';x.font='600 40px Manrope, Arial';for(const l of wrapLines(x,v,W-2*P)){x.fillText(l,P,y);y+=54}y+=34}
+ y=Math.max(y,H-260);x.strokeStyle='#D8CDB8';x.setLineDash([14,10]);x.lineWidth=3;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();x.setLineDash([]);
+ x.fillStyle='#14211C';x.font='800 26px Manrope, Arial';x.fillText('UNTIL THEN',P,y+70);x.font='800 72px "Bricolage Grotesque", Arial';x.fillText('Work is closed.',P,y+150);
+ x.fillStyle='#82807A';x.font='600 22px Manrope, Arial';x.fillText('manonmission.ca/tomorrowcard',P,H-40);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name='tomorrow-start-card-'+c.made+'.png';
+ try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My Tomorrow Start Card'});mark('saved');return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);mark('saved');
+}
+
+load();count();
+if(S.card&&S.card.made!==iso(new Date())&&S.step===5){/* an old card: keep it on screen, the "Make a new card" link starts the next one */}
+go(Math.min(S.step||1,S.max||1));
+</script>
+</body></html>
