@@ -1016,7 +1016,7 @@ fbq('track', 'PageView');
   <div class="plan">
     <div class="steps" id="steps">
       <button class="on" data-i="0"><i>1</i><div><b>Apply</b><small>Eleven minutes. You hear back within 48 hours.</small></div></button>
-      <button data-i="1"><i>2</i><div><b>Book your Steady Leader Blueprint</b><small>A strategy call. We pick your path together.</small></div></button>
+      <button data-i="1"><i>2</i><div><b>Book your Steady Leader Blueprint</b><small>A 20-minute strategy call. We pick your path together.</small></div></button>
       <button data-i="2"><i>3</i><div><b>Become the steady leader</b><small>The one your business and your family can count on.</small></div></button>
     </div>
     <div class="panel" id="panel"><small>Step 1</small><h3>Apply</h3><p>Fill out the application. You'll get a response within 48 hours on whether the program is a good fit for you.</p></div>
@@ -1152,7 +1152,7 @@ fbq('track', 'PageView');
     if(on.length>=3){v.innerHTML="That many? <em>That's the man this was built for.</em> You'll feel the shift in your first 30 days.";}
     else if(on.length>=2){v.innerHTML=msgs[on[0]]+" <em>And the rest usually follow from that one.</em>";}
     else{v.textContent=msgs[on[0]];} vb.hidden=false;});
-  var steps=[["Step 1","Apply","Fill out the application. You'll get a response within 48 hours on whether the program is a good fit for you."],["Step 2","Book your Steady Leader Blueprint","A strategy call with Matt, we call it the Steady Leader Blueprint. We map where you are across all five areas of life and decide which path is best for you: the Ascent or the Summit."],["Step 3","Become the steady leader","The one your business and your personal life can count on. Steady. Calm. Present. On mission."]];
+  var steps=[["Step 1","Apply","Fill out the application. You'll get a response within 48 hours on whether the program is a good fit for you."],["Step 2","Book your Steady Leader Blueprint","A 20-minute strategy call with Matt, we call it the Steady Leader Blueprint. We map where you are across all five areas of life and decide which path is best for you: the Ascent or the Summit."],["Step 3","Become the steady leader","The one your business and your personal life can count on. Steady. Calm. Present. On mission."]];
   var panel=document.getElementById('panel');document.querySelectorAll('#steps button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#steps button').forEach(function(o){o.classList.remove('on')});b.classList.add('on');var s=steps[+b.dataset.i];panel.innerHTML='<small>'+s[0]+'</small><h3>'+s[1]+'</h3><p>'+s[2]+'</p>'})});
   document.querySelectorAll('.stat .sface').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('on')})});
   var deps=document.getElementById('deps'),fg=document.getElementById('ringfg'),num=document.getElementById('ringnum'),dm=document.getElementById('depmsg');
