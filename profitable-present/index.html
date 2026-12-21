@@ -318,6 +318,8 @@ footer .logo{height:40px;width:auto}
  .res{grid-template-columns:1fr}
  .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(23,23,21,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(247,247,245,.1);transform:translateY(110%);transition:transform .35s}
  .mbar.on{transform:none}.mbar .btn{width:100%;justify-content:center}
+ /* phone: Apply now sits right under the headline, before the paragraph, so it is on the first screen (Dec 21 2026) */
+ .hero .wrap>.rv:first-child{display:flex;flex-direction:column}.hero .ctaline{order:1;margin:4px 0 34px}.hero p.lead{order:2}.hero .chips{order:3}
  footer{padding-bottom:110px}
  .price .btn,.wl .btn{font-size:14px;letter-spacing:.1em;padding:19px 18px}
 }

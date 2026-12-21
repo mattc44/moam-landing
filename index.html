@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Life and business coaching for Christian entrepreneurs. Succeed in business without sacrificing your faith, family, or fitness.">
+<meta property="og:title" content="Man on a Mission">
+<meta property="og:description" content="Life and business coaching for Christian entrepreneurs. Succeed in business without sacrificing your faith, family, or fitness.">
+<meta property="og:url" content="https://www.manonmission.ca/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Man on a Mission">
+<meta property="og:image" content="https://www.manonmission.ca/assets/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.manonmission.ca/assets/og-home.jpg">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Man on a Mission</title>
@@ -827,7 +837,7 @@ fbq('track', 'PageView');
   <div class="gtop">
     <div class="badge"><img src="assets/logo-mark.png" alt=""><span>The MOAM Team Mission</span></div>
     <h2>What the men in this program <em>are building.</em></h2>
-    <span class="glive"><i></i>Live from Mission Control · 45 men since March 2026</span>
+    <span class="glive"><i></i>Live from Mission Control · <span data-men>55</span> men since March 2026</span>
   </div>
   <div class="gmoney">
     <div class="gt big"><span class="area a-business">Business</span><b data-to="1.15" data-pre="$" data-suf="M" data-dec="2">$1.15M</b><span class="gl">Average yearly revenue</span><small>Per man in the program</small></div>
@@ -1242,6 +1252,7 @@ fbq('track', 'PageView');
       headers:{'apikey':'sb_publishable_n8i20c0GCwX7J2s4NRYRSg_tXAMDG2M','Content-Type':'application/json'},body:'{}',signal:ctl?ctl.signal:undefined})
     .then(function(r){return r.ok?r.json():null;}).then(function(d){
       if(!d) return;
+      if(+d.men>0) [].forEach.call(document.querySelectorAll('[data-men]'),function(el){el.textContent=(+d.men).toLocaleString('en-US');});
       els.forEach(function(el){var v=+d[el.dataset.key]; if(!(v>0)) return; el.dataset.to=v;
         el.textContent=v.toLocaleString('en-US');
         setTimeout(function(){el.textContent=v.toLocaleString('en-US');},1600);});
