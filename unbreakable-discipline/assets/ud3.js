@@ -53,3 +53,6 @@
    txt.innerHTML='You kept <b>'+tot+' of 28</b> this week. Inside the program the goal is to keep 80% of your daily habits. For these four, that\'s 23 of 28. '+(gap>0?'You\'re <em>'+gap+(gap===1?' day':' days')+' short</em>, and your lowest row is '+name+' at '+vals[lo]+' of 7. The 6 weeks are built to close that.':'You\'re there this week. The 6 weeks are built to help you hold it in a hard week too.')}
  }
 })();
+
+/* Dec 28 2026: remember he came from this page, so the thank-you page after checkout says Unbreakable Discipline. */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="mysamcart.com"]');if(!a)return;try{document.cookie='ud_src=1;domain=.manonmission.ca;path=/;max-age=7200;SameSite=Lax'}catch(_){}} ,true);
