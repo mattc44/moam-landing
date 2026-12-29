@@ -11,12 +11,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=Archivo:wght@600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Alfa+Slab+One&display=swap" rel="stylesheet">
 <style>
-/* Plan Your Year invite, Nov 30 2026 (reuses the Mission Steady invite styles). Pop-up once, then a Today banner + the bottom card, until the workshop starts (Mon Dec 14 9am Alberta). Turns itself off. */
+/* Profitable & Present invite, Dec 29 2026 (reuses the Mission Steady invite styles). Pop-up once, then a Today banner + the bottom card with live seats left, until the last day to join (Fri Jan 15 2027) or the seats run out. Turns itself off. */
 .pyLock{display:flex;align-items:center;justify-content:center;gap:9px}.pyLock img{width:30px;height:30px;filter:invert(1)}
 .pyLock .py{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:19px;letter-spacing:.08em;color:#fff;line-height:1}
 .pyLock .yr{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:11px;letter-spacing:.2em;color:#7B9E8E;margin-top:4px}
+.ppLock{display:flex;align-items:center;justify-content:center;gap:10px}.ppLock img{width:32px;height:32px;filter:invert(1)}
+.ppLock .w{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:16px;letter-spacing:.04em;color:#fff;line-height:1.12;text-align:left}.ppLock .w i{font-style:normal;color:#7B9E8E}
+.ppKick{margin:18px 0 10px;font:700 11px/1.3 var(--bf);letter-spacing:.14em;text-transform:uppercase;color:#7B9E8E;text-align:center}
+.msBar small em{font-style:normal;font-weight:700;color:#A9CDBC}
+.invite.ms h3,.msSheet h3{text-wrap:balance}.invite.ms p,.msSheet p{text-wrap:pretty}
 .msWho b{display:block;font-family:var(--df);font-size:24px;color:#fff;line-height:1.1}
 .msBar a,.msBar a *{text-decoration:none}
 .msShade{position:fixed;inset:0;z-index:60;background:rgba(10,13,12,.55);display:flex;align-items:flex-end;justify-content:center;animation:msFade .25s ease}
@@ -1194,43 +1199,67 @@ async function sendLink(){
  gm('Sent. The link works once and lasts an hour.',true);
 }
 
-/* ---------- PLAN YOUR YEAR INVITE (Nov 30 2026) ----------
-   Same pattern as the Mission Steady invite (Nov 13). Once per phone: a pop-up on open. "Not now" leaves a banner on top (closable). The bottom card becomes Plan Your Year.
-   Everything stops when the workshop starts, Mon Dec 14 9am Alberta (15:00 UTC), and the normal "Want to join?" card comes back.
+/* ---------- PROFITABLE & PRESENT INVITE (Dec 29 2026) ----------
+   Same pattern as the Mission Steady (Nov 13) and Plan Your Year (Nov 30) invites. Once per phone: a pop-up on open. "Not now" leaves a banner on top (closable). The bottom card becomes Profitable & Present.
+   Seats left is LIVE: the same count the landing page shows (rpc pp_spots on the Mission Control project = paid, unrefunded orders), read on every open and whenever the app comes back to the front. If the call fails it says "10 founding seats", like the page.
+   Everything stops at the end of the last day to join, Fri Jan 15 2027 (midnight Alberta = 06:00 UTC Jan 16), or the moment the seats hit zero, and the normal "Want to join?" card comes back.
    A man who signed up in the last hour gets the banner but no pop-up, so the walkthrough comes first. */
-const MS_END=Date.parse('2026-12-14T15:00:00Z');
-const MS_URL='https://www.manonmission.ca/planyouryear/?utm_source=habittracker&utm_medium=app&utm_campaign=planyouryear';
-const msGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const msSet=k=>{try{localStorage.setItem(k,'1')}catch(e){}};
-const MS_LOCK='<div class="pyLock"><img src="/habittracker/assets/logo.png" alt=""><div><div class="py">PLAN YOUR YEAR</div><div class="yr">2027 &middot; LIVE WORKSHOP</div></div></div>';
+const MS_END=Date.parse('2027-01-16T06:00:00Z');
+const MS_URL='https://www.manonmission.ca/profitable-present/?utm_source=habittracker&utm_medium=app&utm_campaign=profitablepresent#watch';
+const PP_RPC='https://vjohrikezdbcvdcvwbvn.supabase.co/rest/v1/rpc/pp_spots';
+const PP_KEY='sb_publishable_n8i20c0GCwX7J2s4NRYRSg_tXAMDG2M';
+const PP_MEM={};
+const msGet=k=>{try{return localStorage.getItem(k)||PP_MEM[k]||null}catch(e){return PP_MEM[k]||null}};
+const msSet=k=>{PP_MEM[k]='1';try{localStorage.setItem(k,'1')}catch(e){}};
+let PP=null, PP_HOME=null;
+const ppOn=()=>Date.now()<MS_END && !(PP&&PP.left===0);
+const ppSeats=()=>PP?(PP.left+' of '+PP.total+' seats left'):'10 founding seats';
+async function ppLoad(){
+ try{
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),4000);
+  const r=await fetch(PP_RPC,{method:'POST',headers:{apikey:PP_KEY,'Content-Type':'application/json'},body:'{}',signal:c.signal});
+  clearTimeout(t); if(!r.ok)return;
+  const d=await r.json(); if(d&&typeof d.left==='number')PP={left:d.left,total:d.total||10};
+ }catch(e){}
+}
+const MS_LOCK='<div class="ppLock"><img src="/habittracker/assets/logo.png" alt=""><div class="w">PROFITABLE<br><i>&amp;</i> PRESENT</div></div>';
 function msBarRender(){
  const el=$('msBar'); if(!el)return;
- el.innerHTML=(Date.now()<MS_END && !msGet('py_bar_closed') && msGet('py_pop_seen'))
-  ? '<div class="msBar"><a href="'+MS_URL+'" target="_blank" rel="noopener"><span class="ic"><img src="/habittracker/assets/logo.png" alt=""></span><span><b>Plan your 2027 with me &middot; Dec 14</b><small>A clear plan to grow your profit in 2027.</small></span></a><button class="x" aria-label="Close" onclick="msSet(\'py_bar_closed\');msBarRender()">&#10005;</button></div>'
+ el.innerHTML=(ppOn() && !msGet('pp_bar_closed') && msGet('pp_pop_seen'))
+  ? '<div class="msBar"><a href="'+MS_URL+'" target="_blank" rel="noopener"><span class="ic"><img src="/habittracker/assets/logo.png" alt=""></span><span><b>Profitable &amp; Present</b><small><em>'+ppSeats()+'</em> &middot; Starts Jan 19</small></span></a><button class="x" aria-label="Close" onclick="msSet(\'pp_bar_closed\');msBarRender()">&#10005;</button></div>'
   : '';
 }
-function msClosePop(){msSet('py_pop_seen');const p=document.getElementById('msPop');if(p)p.remove();msBarRender()}
-function msInvite(){
+function ppCardRender(){
+ const inv=$('invite'); if(!inv)return;
+ if(PP_HOME===null)PP_HOME=inv.innerHTML;
+ if(!ppOn()){inv.classList.remove('ms');inv.innerHTML=PP_HOME;return}
+ inv.classList.add('ms');
+ inv.innerHTML=MS_LOCK+'<h3>Provide for your family without missing them.</h3><p>In 90 days, build an Ordered Week that protects time with God, your family and your fitness.</p><p style="color:#A9CDBC;font-weight:700;margin-top:-4px">'+ppSeats()+'</p><a href="'+MS_URL+'" target="_blank" rel="noopener">Watch how it works</a>';
+}
+function msClosePop(){msSet('pp_pop_seen');const p=document.getElementById('msPop');if(p)p.remove();msBarRender()}
+async function msInvite(){
  if(Date.now()>=MS_END)return;
- const inv=$('invite');
- if(inv){inv.classList.add('ms');inv.innerHTML=MS_LOCK+'<h3>Your 2027, planned before it starts.</h3><p>Build a plan to be profitable in business and present at home in 2027. Live on Zoom, Mon Dec 14.</p><a href="'+MS_URL+'" target="_blank" rel="noopener">Save my seat</a>';}
+ await ppLoad();
+ ppCardRender();
+ if(!ppOn()){msBarRender();return}
  const fresh=USER&&USER.created_at&&(Date.now()-Date.parse(USER.created_at)<3600e3);
- if(fresh && !msGet('py_pop_seen')) msSet('py_pop_seen');
- if(!msGet('py_pop_seen')){
+ if(fresh && !msGet('pp_pop_seen')) msSet('pp_pop_seen');
+ if(!msGet('pp_pop_seen') && !document.getElementById('msPop')){
   const d=document.createElement('div');d.className='msShade';d.id='msPop';
   d.onclick=e=>{if(e.target===d)msClosePop()};
-  d.innerHTML='<div class="msSheet" role="dialog" aria-label="Plan Your Year"><div class="msGrab"></div>'+MS_LOCK
-   +'<div style="text-align:center"><span class="msWhen">Live on Zoom &middot; Mon, Dec 14 &middot; 2 hours</span></div>'
-   +'<h3>Build a plan to be profitable in business and present at home in 2027.</h3>'
-   +'<p>A two-hour live workshop for Christian business owners. You build your 2027 plan with me on the call and leave with it done.</p>'
-   +'<div class="msWho"><img src="/habittracker/assets/matt-face.jpg" alt="Matt Chenard"><div><b>$97</b><p>One ticket. Replay, workbook and app included.</p></div></div>'
-   +'<a class="msBtn" href="'+MS_URL+'" target="_blank" rel="noopener" onclick="msClosePop()">Save my seat</a>'
-   +'<div class="msSub">Monday, December 14 &middot; 9 AM Central &middot; 10 AM Eastern &middot; 7 AM Pacific</div>'
+  d.innerHTML='<div class="msSheet" role="dialog" aria-label="Profitable and Present"><div class="msGrab"></div>'+MS_LOCK
+   +'<div class="ppKick">90 days &middot; Starts Tuesday, January 19</div>'
+   +'<h3>Provide for your family without missing them.</h3>'
+   +'<p>In 90 days, build an Ordered Week that protects time with God, your family and your fitness, while removing work that should no longer depend on you.</p>'
+   +'<div class="msWho"><img src="/habittracker/assets/matt-face.jpg" alt="Matt Chenard"><div><b>'+ppSeats()+'</b><p>Founding cohort. Last day to join is Friday, January 15.</p></div></div>'
+   +'<a class="msBtn" href="'+MS_URL+'" target="_blank" rel="noopener" onclick="msClosePop()">Watch how it works</a>'
+   +'<div class="msSub">How Profitable &amp; Present works, in 14 minutes</div>'
    +'<button class="msNo" onclick="msClosePop()">Not now</button></div>';
   document.body.appendChild(d);
  }
  msBarRender();
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&USER&&Date.now()<MS_END)ppLoad().then(()=>{ppCardRender();msBarRender();if(!ppOn()){const p=document.getElementById('msPop');if(p)p.remove()}})});
 async function signOut(){await sb.auth.signOut();location.reload()}
 
 let booting=false;
@@ -1267,7 +1296,7 @@ async function boot(){
  const em=$('setEmail'); if(em)em.textContent=USER.email;
  try{await hydrate()}catch(e){console.warn('[hydrate]',e.message)}
  renderBar();renderB3();renderTasks();renderDeps();renderGoals();renderMonth();renderBanner();renderFit5();
- try{msInvite()}catch(e){console.warn('[ms]',e.message)}
+ msInvite().catch(e=>console.warn('[ms]',e.message));
  history.replaceState(null,'',location.pathname);
  }finally{ booting=false; }
 }
